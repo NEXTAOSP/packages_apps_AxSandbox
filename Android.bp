@@ -1,0 +1,78 @@
+//
+// Copyright (C) 2025-2026 AxionOS Project
+// Ported to NEXTAOSP (Android 17 / Prism UI)
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app {
+    name: "AxSandbox",
+    manifest: "AndroidManifest.xml",
+
+    defaults: [
+        "platform_app_defaults",
+    ],
+
+    srcs: [
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+
+    min_sdk_version: "33",
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+
+    required: [
+        "privapp-permissions-axsandbox",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+
+    use_embedded_native_libs: true,
+
+    static_libs: [
+        "aurora_prism_runtime",
+        "ax_sandbox_shared",
+        "androidx.activity_activity-compose",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "androidx.exifinterface_exifinterface",
+        "com.google.android.material_material",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.animation_animation-graphics",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material3_material3-window-size-class",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.navigation_navigation-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "kotlinx-coroutines-android",
+        "kotlinx-coroutines-core",
+    ],
+
+    kotlincflags: [
+        "-Xjvm-default=all",
+        "-opt-in=kotlin.RequiresOptIn",
+        "-P plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-axsandbox",
+    system_ext_specific: true,
+    src: "privapp-permissions-axsandbox.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+}
